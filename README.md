@@ -9,10 +9,27 @@ Consumption Scheduling by Zhang et. al. for the Real Time Pricing (RTP) applicat
 All code needed to run the data generation, DMOC implementation, testing, and simulation are found in the gen_data_final.ipynb notebook. The notebook is split into 8 code chunks. 
 1. Read in the first code chunk to load the necessary libraries! The random seed will be set later to 123 when doing the data generation, per the suggestions in the paper "Using simulation studies to evaluate statistical methods" by Tim P. Morris, Ian R. White, and Michael J. Crowther. 
 2. Data Generation Functions - functions gen_data() and get_simulate_dataset()
+
    gen_data(), takes in upper and lower bounds for data generation, the K number of customers, the T number of time slots, and the setting value. At later iterations, the setting value will be modifiable to allow for other data generation scenarios, the function returns a synthetic dataset of customer satisfaction parameters to be clustered
+
    get_sumulate_dataset(), takes in the settings of gen_data() and the additional n_sims setting, this function will call gen_data n_sims times and return a dataframe of the compiled simulated data
-3. 
-   
+3. Parameter Settings - no functions, this code chunk sets all of the arguments to the trial settings! These may be updated later on, but are a good place to look for test cases.
+
+4. Helper Functions - functions get_load(), util(), total_load()
+
+   get_load returns the load for a given price profile, time, and consumer satisfaction score per equation 8 in the paper
+
+   util corresponds to the benefit function from equation 9 in the paper
+
+   total_load returns the total energy load for all customers at the given time, it calls get_load() to complete this calculation
+
+5. Define Clustering Methods - functions: kmc(), dmoc()
+
+   kmc takes in x_rep_pts (the initialized random representative decision points), g_data (the consumer satisfaction data), Q int (max number of updates or iterations) and M (number of clusters). The function is mostly used to format the built in k means function and ensure it is running over the transposed data for the purposes of the simulation.
+
+   dmoc takes in the same parameters as kmc - the function prints the final representative decision points, the cluster assignments, the number of updates, the reason for stopping, and the number of clusters and decision points that were no longer updating at the termination of updates. Please note there are some issues with the tracking of decision point updates, so these values should not be used in analysis as the program currently stands. The function stores and returns the objective values calculated after each update, which are called on later on in the repository.
+
+6. Run Implementation
 
 ## Simulation and Settings
 
