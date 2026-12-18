@@ -40,11 +40,29 @@ All code needed to run the data generation, DMOC implementation, testing, and si
 8. Test Cases and Indexing Py - look here for some test cases used to look at potential edge cases and issues with indexing in python. This code chunk also holds previous iterations of the code implementation.
 
 ## Simulation and Settings
+Time constraints limited the scope of my simulation. However, plans for future simulation based on the supplied code are outlined below:
+
+setting 1: standard data generation
+
+* lb_g = 2, ub_g = 3, K = 5, T = 4, data generated from a uniform distribution from 2, 3
+
+setting 2: skewed data generation
+* data generated from a log normal distribution with mean 3, sigma 1
+
+setting 3: large variation in data
+* lb_g = 1, ub_g = 10, data are still generated from a uniform distribution
 
 ## Prediction
+When comparing the optimality gap of the DMOC and the KMC on the three settings, I expect the DMOC to perform better and have a smaller optimality gap because it will be able to vary better to fit the data.  
 
 ## Bugs
-
+There are issues tracking the cluster updates and the decision point updates. Similarly, the current implementation finds and gets stuck in local optimums. The implementation of the x inequality constraint should be updated in future versions of this repository. 
 
 ## Next Steps
-Comparing the methods across settings (variance in data generated (2 settings, color of lines), number of clusters (int cont, x), KMC vs DMOC (thickness of lines/dashes)), optimality loss (y axis)
+Though there are many bugs with the implementation, the current code - especially blocks 5 and 6 - highlight how the DMOC method can be applied to relevant applications. To better carry out the simulation and implementation, next steps should focus on the follwoing:
+1. Update the x inequality constraint
+2. Trace through additional test cases by hand and by algorithm
+3. Add additional simulation settings
+4. Plot clustering results with larger simulations and larger sample sizes, note my clustering is based on time rather that customers and time to create a simpler implementation, so sample sizes will need more time slots
+
+After these steps, even more work can be done based on this project. 
