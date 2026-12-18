@@ -1,5 +1,25 @@
 # 1690-Final-Clustering-Simulation
 Applying the DMOC methods to synthetic energy data for my STAT 1690 final project.
 
-#Comparing the methods across settings (variance in data generated (2 settings, color of lines),
-  # number of clusters (int cont, x), KMC vs DMOC (thickness of lines/dashes)), optimality loss (y axis)
+## Goal
+The goal of this repository is to implement the method outlined in Decision-making Oriented Clustering: Application to Pricing and Power
+Consumption Scheduling by Zhang et. al. for the Real Time Pricing (RTP) application. Then, I aimed to apply the clustering method to a small simulation study. The plan for the simulation study was to assess the applicability of the new clustering method to skewed data and data of larger variation by generating consumer satisfaction parameters from different distributions, rather than continuing with the papers random sample from a uniform distribution [2,3]. To measure the success of the new method (DMOC), I plan to compare the optimality gap introduced by DMOC and K-means clustering (KMC) when applied to the same data. Multiple simulations of the study should be done to confirm any superiority in optimality gaps is not due to chance. Below, I will discuss some bugs that impeded my work, and I will share how to use the repository.
+
+## Outline and Repository Use
+All code needed to run the data generation, DMOC implementation, testing, and simulation are found in the gen_data_final.ipynb notebook. The notebook is split into 8 code chunks. 
+1. Read in the first code chunk to load the necessary libraries! The random seed will be set later to 123 when doing the data generation, per the suggestions in the paper "Using simulation studies to evaluate statistical methods" by Tim P. Morris, Ian R. White, and Michael J. Crowther. 
+2. Data Generation Functions - functions gen_data() and get_simulate_dataset()
+   gen_data(), takes in upper and lower bounds for data generation, the K number of customers, the T number of time slots, and the setting value. At later iterations, the setting value will be modifiable to allow for other data generation scenarios, the function returns a synthetic dataset of customer satisfaction parameters to be clustered
+   get_sumulate_dataset(), takes in the settings of gen_data() and the additional n_sims setting, this function will call gen_data n_sims times and return a dataframe of the compiled simulated data
+3. 
+   
+
+## Simulation and Settings
+
+## Prediction
+
+## Bugs
+
+
+## Next Steps
+Comparing the methods across settings (variance in data generated (2 settings, color of lines), number of clusters (int cont, x), KMC vs DMOC (thickness of lines/dashes)), optimality loss (y axis)
